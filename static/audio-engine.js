@@ -264,5 +264,16 @@
     return this.ctx.suspend();
   };
 
+  /** 彻底停声：清掉节目 lookahead 定时器与全部提示节点（ctx 由调用方关闭）。 */
+  AudioEngine.prototype.stopAll = function () {
+    for (const zone of Object.keys(this.program)) {
+      clearInterval(this.program[zone].timer);
+    }
+    this.program = {};
+    for (const id of Array.from(this.promptNodes.keys())) {
+      this.cancelPrompt(id);
+    }
+  };
+
   return AudioEngine;
 });

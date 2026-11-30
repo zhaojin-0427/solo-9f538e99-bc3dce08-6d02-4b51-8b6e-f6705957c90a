@@ -42,6 +42,26 @@ button.flash-err { animation: flash 0.45s; }
 }
 .hint { color: #6b7280; font-size: 13px; margin-top: 10px; }
 
+.session-panel {
+  background: #fff;
+  border: 1px solid #d6dde8;
+  border-left: 6px solid #6b7280;
+  border-radius: 10px;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.session-panel.role-active { border-left-color: #2f7d4f; background: #f1f8f3; }
+.session-panel.role-draining { border-left-color: #b45309; background: #fff8ec; }
+.session-panel.role-successor { border-left-color: #1d4ed8; background: #eef4ff; }
+.session-info { display: flex; flex-direction: column; gap: 2px; min-width: 220px; }
+.session-role { font-weight: 700; font-size: 15px; }
+.session-detail { font-size: 12.5px; color: #6b7280; font-family: "SF Mono", Menlo, Consolas, monospace; }
+.session-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+#session-hint { flex-basis: 100%; margin: 0; }
+
 .zones {
   display: grid;
   grid-template-columns: 1fr 1fr;

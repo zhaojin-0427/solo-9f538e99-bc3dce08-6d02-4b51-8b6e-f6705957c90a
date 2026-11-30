@@ -21,6 +21,18 @@
     <p class="hint">浏览器要求用户手势后才能出声，请先点“启动试播”。启动后切到别的标签页，已排定提示仍会按时响起。</p>
   </section>
 
+  <section class="session-panel" id="session-panel">
+    <div class="session-info">
+      <span class="session-role" id="session-role">待命（未启动）</span>
+      <span class="session-detail" id="session-detail">本页身份：—</span>
+    </div>
+    <div class="session-actions">
+      <button id="handover-btn" class="primary" disabled>接班（旧页播完已接提示后接手）</button>
+      <button id="withdraw-btn" class="danger" disabled>撤回接班申请</button>
+    </div>
+    <p class="hint" id="session-hint">同一浏览器只允许一个值班页接单发声；本页未拿到值班权时按钮保持禁用。</p>
+  </section>
+
   <section class="zones">
     <article class="zone-card" id="zone-hall">
       <h2>大厅 <small>左声道 L</small></h2>
@@ -78,6 +90,7 @@
 
   <script src="{{ url_for('static', filename='scheduler.js') }}"></script>
   <script src="{{ url_for('static', filename='audio-engine.js') }}"></script>
+  <script src="{{ url_for('static', filename='session.js') }}"></script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
